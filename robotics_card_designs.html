@@ -1,0 +1,2050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robotics Competition Card Designs</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .design-section {
+            margin-bottom: 60px;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .design-title {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 25px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        /* Design 1: Modern Gradient Cards */
+        .grid-1 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .card-1 {
+            background: linear-gradient(135deg, var(--category-color) 0%, var(--category-dark) 100%);
+            border-radius: 16px;
+            padding: 25px;
+            color: white;
+            transition: transform 0.3s;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .card-1:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-1 h3 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .card-1 .age {
+            opacity: 0.9;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .card-1 .tagline {
+            font-size: 13px;
+            opacity: 0.85;
+            margin-bottom: 15px;
+        }
+
+        .card-1 ul {
+            list-style: none;
+            margin: 15px 0;
+            font-size: 13px;
+        }
+
+        .card-1 ul li {
+            padding: 5px 0;
+            padding-left: 15px;
+            position: relative;
+        }
+
+        .card-1 ul li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+        }
+
+        .card-1 .limits {
+            background: rgba(255,255,255,0.15);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            margin-top: 15px;
+        }
+
+        /* Design 2: Clean Bordered Cards */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .card-2 {
+            background: white;
+            border: 3px solid var(--category-color);
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s;
+        }
+
+        .card-2:hover {
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+            border-width: 4px;
+        }
+
+        .card-2 .header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .card-2 .icon {
+            font-size: 32px;
+        }
+
+        .card-2 h3 {
+            color: var(--category-color);
+            font-size: 22px;
+        }
+
+        .card-2 .age {
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .card-2 .tagline {
+            color: #888;
+            font-size: 12px;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .card-2 ul {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .card-2 ul li {
+            padding: 6px 0;
+            color: #444;
+            font-size: 13px;
+            border-left: 3px solid var(--category-color);
+            padding-left: 12px;
+            margin-bottom: 5px;
+        }
+
+        .card-2 .limits {
+            background: #f5f5f5;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .card-2 .limits h4 {
+            color: var(--category-color);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .card-2 .limits p {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Design 3: Card with Top Color Bar */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .card-3 {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .card-3:hover {
+            transform: scale(1.02);
+        }
+
+        .card-3 .color-bar {
+            height: 8px;
+            background: var(--category-color);
+        }
+
+        .card-3 .content {
+            padding: 25px;
+        }
+
+        .card-3 h3 {
+            color: var(--category-color);
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .card-3 .age {
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .card-3 .tagline {
+            color: #888;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .card-3 ul {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .card-3 ul li {
+            padding: 6px 0;
+            color: #444;
+            font-size: 13px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .card-3 ul li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--category-color);
+            font-weight: bold;
+        }
+
+        .card-3 .limits {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .card-3 .limits h4 {
+            color: var(--category-color);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .card-3 .limits p {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Design 4: Shadow Card with Icon Badge */
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .card-4 {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .card-4:hover {
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+
+        .card-4 .icon-badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--category-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .card-4 h3 {
+            color: var(--category-color);
+            font-size: 22px;
+            margin-bottom: 8px;
+            margin-top: 10px;
+        }
+
+        .card-4 .age {
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .card-4 .tagline {
+            color: #888;
+            font-size: 12px;
+            margin-bottom: 15px;
+            padding: 8px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .card-4 ul {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .card-4 ul li {
+            padding: 6px 0;
+            color: #444;
+            font-size: 13px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .card-4 .limits {
+            background: var(--category-color);
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .card-4 .limits h4 {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .card-4 .limits p {
+            font-size: 12px;
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+
+        /* Design 5: Glassmorphism Style */
+        .grid-5 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .card-5 {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .card-5:hover {
+            background: rgba(255, 255, 255, 1);
+            transform: translateY(-3px);
+        }
+
+        .card-5 .header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--category-color);
+        }
+
+        .card-5 .icon {
+            font-size: 36px;
+        }
+
+        .card-5 .title-group h3 {
+            color: var(--category-color);
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+
+        .card-5 .title-group .age {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .card-5 .tagline {
+            color: #888;
+            font-size: 12px;
+            margin-bottom: 15px;
+            padding: 8px 12px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        .card-5 ul {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .card-5 ul li {
+            padding: 6px 0;
+            color: #444;
+            font-size: 13px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .card-5 ul li:before {
+            content: "●";
+            position: absolute;
+            left: 0;
+            color: var(--category-color);
+        }
+
+        .card-5 .limits {
+            background: rgba(0,0,0,0.05);
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid var(--category-color);
+        }
+
+        .card-5 .limits h4 {
+            color: var(--category-color);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .card-5 .limits p {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Design 6-15: Additional compact styles */
+        .grid-6, .grid-7, .grid-8, .grid-9, .grid-10, 
+        .grid-11, .grid-12, .grid-13, .grid-14, .grid-15 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Design 6: Minimal with Side Accent */
+        .card-6 {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            padding-left: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-left: 6px solid var(--category-color);
+            transition: all 0.3s;
+        }
+
+        .card-6:hover {
+            border-left-width: 10px;
+            padding-left: 26px;
+        }
+
+        .card-6 h3 {
+            color: #333;
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .card-6 .age {
+            color: var(--category-color);
+            font-weight: bold;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .card-6 .tagline {
+            color: #888;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .card-6 ul {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .card-6 ul li {
+            padding: 5px 0;
+            color: #444;
+            font-size: 13px;
+        }
+
+        .card-6 .limits {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .card-6 .limits h4 {
+            color: var(--category-color);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .card-6 .limits p {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Design 7: Dark Mode Style */
+        .card-7 {
+            background: #1a1a2e;
+            border-radius: 16px;
+            padding: 25px;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s;
+        }
+
+        .card-7:hover {
+            border-color: var(--category-color);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.4);
+        }
+
+        .card-7 .icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .card-7 h3 {
+            color: var(--category-color);
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .card-7 .age {
+            opacity: 0.8;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .card-7 .tagline {
+            opacity: 0.7;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .card-7 ul {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .card-7 ul li {
+            padding: 6px 0;
+            font-size: 13px;
+            opacity: 0.9;
+            padding-left: 15px;
+            position: relative;
+        }
+
+        .card-7 ul li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--category-color);
+        }
+
+        .card-7 .limits {
+            background: rgba(255,255,255,0.05);
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .card-7 .limits h4 {
+            color: var(--category-color);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .card-7 .limits p {
+            font-size: 12px;
+            line-height: 1.6;
+            opacity: 0.8;
+        }
+
+        /* Design 8: Outlined with Hover Fill */
+        .card-8 {
+            background: white;
+            border: 2px solid var(--category-color);
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .card-8:hover {
+            background: var(--category-color);
+            color: white;
+        }
+
+        .card-8 h3 {
+            color: var(--category-color);
+            font-size: 22px;
+            margin-bottom: 8px;
+            transition: color 0.3s;
+        }
+
+        .card-8:hover h3 {
+            color: white;
+        }
+
+        .card-8 .age, .card-8 .tagline, .card-8 ul li {
+            transition: color 0.3s;
+        }
+
+        .card-8 .age {
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .card-8:hover .age,
+        .card-8:hover .tagline,
+        .card-8:hover ul li {
+            color: rgba(255,255,255,0.9);
+        }
+
+        .card-8 .tagline {
+            color: #888;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .card-8 ul {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .card-8 ul li {
+            padding: 5px 0;
+            color: #444;
+            font-size: 13px;
+        }
+
+        .card-8 .limits {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+
+        .card-8:hover .limits {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .card-8 .limits h4 {
+            color: var(--category-color);
+            font-size: 14px;
+            margin-bottom: 8px;
+            transition: color 0.3s;
+        }
+
+        .card-8:hover .limits h4,
+        .card-8:hover .limits p {
+            color: white;
+        }
+
+        .card-8 .limits p {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Design 9: Compact List Style */
+        .card-9 {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .card-9:hover {
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+
+        .card-9 .header-compact {
+            background: var(--category-color);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .card-9 .header-compact h3 {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .card-9 .header-compact .age {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .card-9 .tagline {
+            color: #888;
+            font-size: 11px;
+            margin-bottom: 12px;
+            text-align: center;
+            padding: 6px;
+            background: #f8f9fa;
+            border-radius: 4px;
+        }
+
+        .card-9 ul {
+            list-style: none;
+            margin: 12px 0;
+        }
+
+        .card-9 ul li {
+            padding: 4px 0;
+            color: #444;
+            font-size: 12px;
+            padding-left: 15px;
+            position: relative;
+        }
+
+        .card-9 ul li:before {
+            content: "■";
+            position: absolute;
+            left: 0;
+            color: var(--category-color);
+            font-size: 8px;
+        }
+
+        .card-9 .limits {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 12px;
+            font-size: 11px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* Design 10: Split Color Card */
+        .card-10 {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+            transition: all 0.3s;
+        }
+
+        .card-10:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .card-10 .top-section {
+            background: var(--category-color);
+            color: white;
+            padding: 20px;
+        }
+
+        .card-10 .top-section h3 {
+            font-size: 22px;
+            margin-bottom: 6px;
+        }
+
+        .card-10 .top-section .age {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .card-10 .bottom-section {
+            padding: 20px;
+        }
+
+        .card-10 .tagline {
+            color: var(--category-color);
+            font-size: 12px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .card-10 ul {
+            list-style: none;
+            margin: 12px 0;
+        }
+
+        .card-10 ul li {
+            padding: 5px 0;
+            color: #444;
+            font-size: 13px;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .card-10 .limits {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 12px;
+            border-left: 4px solid var(--category-color);
+        }
+
+        .card-10 .limits h4 {
+            color: var(--category-color);
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .card-10 .limits p {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* Design 11-15: Quick variations */
+        .card-11, .card-12, .card-13, .card-14, .card-15 {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .card-11:hover, .card-12:hover, .card-13:hover, .card-14:hover, .card-15:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .card-11 h3, .card-12 h3, .card-13 h3, .card-14 h3, .card-15 h3 {
+            color: var(--category-color);
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .card-11 .age, .card-12 .age, .card-13 .age, .card-14 .age, .card-15 .age {
+            color: #666;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .card-11 .tagline, .card-12 .tagline, .card-13 .tagline, .card-14 .tagline, .card-15 .tagline {
+            color: #888;
+            font-size: 11px;
+            margin-bottom: 12px;
+        }
+
+        .card-11 ul, .card-12 ul, .card-13 ul, .card-14 ul, .card-15 ul {
+            list-style: none;
+            margin: 12px 0;
+            font-size: 12px;
+        }
+
+        .card-11 ul li, .card-12 ul li, .card-13 ul li, .card-14 ul li, .card-15 ul li {
+            padding: 4px 0;
+            color: #444;
+        }
+
+        .card-11 .limits, .card-12 .limits, .card-13 .limits, .card-14 .limits, .card-15 .limits {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 12px;
+            font-size: 11px;
+            color: #666;
+        }
+
+        /* Unique touches for 11-15 */
+        .card-11 {
+            border-top: 5px solid var(--category-color);
+        }
+
+        .card-12 {
+            border: 2px dashed var(--category-color);
+        }
+
+        .card-13 {
+            box-shadow: 4px 4px 0px var(--category-color);
+        }
+
+        .card-14 {
+            background: linear-gradient(to bottom, white 0%, #f8f9fa 100%);
+        }
+
+        .card-15 {
+            border-radius: 20px;
+            border: 1px solid #eee;
+        }
+
+        @media (max-width: 768px) {
+            .grid-1, .grid-2, .grid-3, .grid-4, .grid-5,
+            .grid-6, .grid-7, .grid-8, .grid-9, .grid-10,
+            .grid-11, .grid-12, .grid-13, .grid-14, .grid-15 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Design 1: Modern Gradient Cards -->
+    <div class="design-section">
+        <h2 class="design-title">Design 1: Modern Gradient Cards</h2>
+        <div class="grid-1">
+            <div class="card-1" style="--category-color: #4CAF50; --category-dark: #2E7D32;">
+                <h3>🟢 Mini Makers</h3>
+                <p class="age">Age: 6–10 Years</p>
+                <p class="tagline">Creativity • Logic • Fun Learning</p>
+                <ul>
+                    <li>Project-Based Innovation Challenge</li>
+                    <li>Plug & Play Robotics (Wired)</li>
+                    <li>Robo Race</li>
+                    <li>Robo Soccer</li>
+                    <li>Robo Sumo</li>
+                </ul>
+                <div class="limits">
+                    <strong>Robot Limits</strong><br>
+                    Max Weight: 1.5 kg | Max Size: 25×25×25 cm
+                </div>
+            </div>
+
+            <div class="card-1" style="--category-color: #FF9800; --category-dark: #E65100;">
+                <h3>🟠 Young Engineers</h3>
+                <p class="age">Age: 14–18 Years</p>
+                <p class="tagline">Engineering • Automation • Strategy</p>
+                <ul>
+                    <li>Robo Soccer (2 Robots/Team, Wireless)</li>
+                    <li>Manual Task Challenge</li>
+                    <li>RoboWar (1.5 kg only)</li>
+                    <li>Drone Soccer (2–3 drones)</li>
+                    <li>RC Racing – Electric 1:12</li>
+                </ul>
+                <div class="limits">
+                    <strong>Robot Limits</strong><br>
+                    Soccer: 3 kg, 30×30×30 cm | Line: 1.5 kg
+                </div>
+            </div>
+
+            <div class="card-1" style="--category-color: #FF4C4C; --category-dark: #C62828;">
+                <h3>🔴 Robo Minds</h3>
+                <p class="age">Age: 18+ Years</p>
+                <p class="tagline">Professional Robotics • Advanced Sports</p>
+                <ul>
+                    <li>• Robo Hockey (2 Robots/Team)</li>
+                    <li>• Manual + Line Follower Hybrid</li>
+                    <li>• RoboWar (1.5 | 8 | 15 | 30 | 60 kg)</li>
+                    <li>• FPV Drone Racing</li>
+                    <li>• RC Racing – Nitro & Electric</li>
+                </ul>
+                <div class="limits">
+                    <h4>Robot Limits</h4>
+                    <p>Hockey: 7 kg, 45×45×45 cm<br>RoboWar: Multiple classes</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Design 9: Compact List Style -->
+    <div class="design-section">
+        <h2 class="design-title">Design 9: Compact List Style</h2>
+        <div class="grid-9">
+            <div class="card-9" style="--category-color: #4CAF50;">
+                <div class="header-compact">
+                    <h3>🟢 Mini Makers</h3>
+                    <p class="age">Age: 6–10 Years</p>
+                </div>
+                <p class="tagline">Creativity • Logic • Fun Learning</p>
+                <ul>
+                    <li>Project-Based Innovation Challenge</li>
+                    <li>Plug & Play Robotics (Wired)</li>
+                    <li>Robo Race</li>
+                    <li>Robo Soccer</li>
+                    <li>Robo Sumo</li>
+                </ul>
+                <div class="limits">Max Weight: 1.5 kg | Max Size: 25×25×25 cm</div>
+            </div>
+
+            <div class="card-9" style="--category-color: #FF9800;">
+                <div class="header-compact">
+                    <h3>🟠 Junior Innovators</h3>
+                    <p class="age">Age: 10–14 Years</p>
+                </div>
+                <p class="tagline">Engineering • Automation • Strategy</p>
+                <ul>
+                    <li>Robo Race</li>
+                    <li>Robo Soccer (1 Robot / Team)</li>
+                    <li>Line Follower</li>
+                    <li>Manual Task Challenge</li>
+                    <li>Robo Sumo</li>
+                </ul>
+                <div class="limits">Max Weight: 1.5 kg | Max Size: 25×25×25 cm</div>
+            </div>
+
+            <div class="card-9" style="--category-color: #FF9800;">
+                <div class="header-compact">
+                    <h3>🟠 Young Engineers</h3>
+                    <p class="age">Age: 14–18 Years</p>
+                </div>
+                <p class="tagline">Engineering • Automation • Strategy</p>
+                <ul>
+                    <li>Robo Soccer (2 Robots/Team, Wireless)</li>
+                    <li>Manual Task Challenge</li>
+                    <li>RoboWar (1.5 kg only)</li>
+                    <li>Drone Soccer (2–3 drones)</li>
+                    <li>RC Racing – Electric 1:12</li>
+                </ul>
+                <div class="limits">Soccer: 3 kg, 30×30×30 cm | Line: 1.5 kg</div>
+            </div>
+
+            <div class="card-9" style="--category-color: #FF4C4C;">
+                <div class="header-compact">
+                    <h3>🔴 Robo Minds</h3>
+                    <p class="age">Age: 18+ Years</p>
+                </div>
+                <p class="tagline">Professional Robotics • Advanced Sports</p>
+                <ul>
+                    <li>Robo Hockey (2 Robots/Team)</li>
+                    <li>Manual + Line Follower Hybrid</li>
+                    <li>RoboWar (1.5 | 8 | 15 | 30 | 60 kg)</li>
+                    <li>FPV Drone Racing</li>
+                    <li>RC Racing – Nitro & Electric</li>
+                </ul>
+                <div class="limits">Hockey: 7 kg, 45×45×45 cm | RoboWar: Multiple classes</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Design 10: Split Color Card -->
+    <div class="design-section">
+        <h2 class="design-title">Design 10: Split Color Card</h2>
+        <div class="grid-10">
+            <div class="card-10" style="--category-color: #4CAF50;">
+                <div class="top-section">
+                    <h3>🟢 Mini Makers</h3>
+                    <p class="age">Age: 6–10 Years</p>
+                </div>
+                <div class="bottom-section">
+                    <p class="tagline">Creativity • Logic • Fun Learning</p>
+                    <ul>
+                        <li>Project-Based Innovation Challenge</li>
+                        <li>Plug & Play Robotics (Wired)</li>
+                        <li>Robo Race</li>
+                        <li>Robo Soccer</li>
+                        <li>Robo Sumo</li>
+                    </ul>
+                    <div class="limits">
+                        <h4>Robot Limits</h4>
+                        <p>Max Weight: 1.5 kg | Max Size: 25×25×25 cm</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-10" style="--category-color: #FF9800;">
+                <div class="top-section">
+                    <h3>🟠 Junior Innovators</h3>
+                    <p class="age">Age: 10–14 Years</p>
+                </div>
+                <div class="bottom-section">
+                    <p class="tagline">Engineering • Automation • Strategy</p>
+                    <ul>
+                        <li>Robo Race</li>
+                        <li>Robo Soccer (1 Robot / Team)</li>
+                        <li>Line Follower</li>
+                        <li>Manual Task Challenge</li>
+                        <li>Robo Sumo</li>
+                    </ul>
+                    <div class="limits">
+                        <h4>Robot Limits</h4>
+                        <p>Max Weight: 1.5 kg | Max Size: 25×25×25 cm</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-10" style="--category-color: #FF9800;">
+                <div class="top-section">
+                    <h3>🟠 Young Engineers</h3>
+                    <p class="age">Age: 14–18 Years</p>
+                </div>
+                <div class="bottom-section">
+                    <p class="tagline">Engineering • Automation • Strategy</p>
+                    <ul>
+                        <li>Robo Soccer (2 Robots/Team, Wireless)</li>
+                        <li>Manual Task Challenge</li>
+                        <li>RoboWar (1.5 kg only)</li>
+                        <li>Drone Soccer (2–3 drones)</li>
+                        <li>RC Racing – Electric 1:12</li>
+                    </ul>
+                    <div class="limits">
+                        <h4>Robot Limits</h4>
+                        <p>Soccer: 3 kg, 30×30×30 cm | Line: 1.5 kg</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-10" style="--category-color: #FF4C4C;">
+                <div class="top-section">
+                    <h3>🔴 Robo Minds</h3>
+                    <p class="age">Age: 18+ Years</p>
+                </div>
+                <div class="bottom-section">
+                    <p class="tagline">Professional Robotics • Advanced Sports</p>
+                    <ul>
+                        <li>Robo Hockey (2 Robots/Team)</li>
+                        <li>Manual + Line Follower Hybrid</li>
+                        <li>RoboWar (1.5 | 8 | 15 | 30 | 60 kg)</li>
+                        <li>FPV Drone Racing</li>
+                        <li>RC Racing – Nitro & Electric</li>
+                    </ul>
+                    <div class="limits">
+                        <h4>Robot Limits</h4>
+                        <p>Hockey: 7 kg, 45×45×45 cm | RoboWar: Multiple classes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Design 11: Top Border Accent -->
+    <div class="design-section">
+        <h2 class="design-title">Design 11: Top Border Accent</h2>
+        <div class="grid-11">
+            <div class="card-11" style="--category-color: #4CAF50;">
+                <h3>🟢 Mini Makers</h3>
+                <p class="age">Age: 6–10 Years</p>
+                <p class="tagline">Creativity • Logic • Fun Learning</p>
+                <ul>
+                    <li>• Project-Based Innovation Challenge</li>
+                    <li>• Plug & Play Robotics (Wired)</li>
+                    <li>• Robo Race</li>
+                    <li>• Robo Soccer</li>
+                    <li>• Robo Sumo</li>
+                </ul>
+                <div class="limits">Max Weight: 1.5 kg | Max Size: 25×25×25 cm</div>
+            </div>
+
+            <div class="card-11" style="--category-color: #FF9800;">
+                <h3>🟠 Junior Innovators</h3>
+                <p class="age">Age: 10–14 Years</p>
+                <p class="tagline">Engineering • Automation • Strategy</p>
+                <ul>
+                    <li>• Robo Race</li>
+                    <li>• Robo Soccer (1 Robot / Team)</li>
+                    <li>• Line Follower</li>
+                    <li>• Manual Task Challenge</li>
+                    <li>• Robo Sumo</li>
+                </ul>
+                <div class="limits">Max Weight: 1.5 kg | Max Size: 25×25×25 cm</div>
+            </div>
+
+            <div class="card-11" style="--category-color: #FF9800;">
+                <h3>🟠 Young Engineers</h3>
+                <p class="age">Age: 14–18 Years</p>
+                <p class="tagline">Engineering • Automation • Strategy</p>
+                <ul>
+                    <li>• Robo Soccer (2 Robots/Team, Wireless)</li>
+                    <li>• Manual Task Challenge</li>
+                    <li>• RoboWar (1.5 kg only)</li>
+                    <li>• Drone Soccer (2–3 drones)</li>
+                    <li>• RC Racing – Electric 1:12</li>
+                </ul>
+                <div class="limits">Soccer: 3 kg, 30×30×30 cm | Line: 1.5 kg</div>
+            </div>
+
+            <div class="card-11" style="--category-color: #FF4C4C;">
+                <h3>🔴 Robo Minds</h3>
+                <p class="age">Age: 18+ Years</p>
+                <p class="tagline">Professional Robotics • Advanced Sports</p>
+                <ul>
+                    <li>• Robo Hockey (2 Robots/Team)</li>
+                    <li>• Manual + Line Follower Hybrid</li>
+                    <li>• RoboWar (1.5 | 8 | 15 | 30 | 60 kg)</li>
+                    <li>• FPV Drone Racing</li>
+                    <li>• RC Racing – Nitro & Electric</li>
+                </ul>
+                <div class="limits">Hockey: 7 kg, 45×45×45 cm | RoboWar: Multiple classes</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Design 12: Dashed Border -->
+    <div class="design-section">
+        <h2 class="design-title">Design 12: Dashed Border Style</h2>
+        <div class="grid-12">
+            <div class="card-12" style="--category-color: #4CAF50;">
+                <h3>🟢 Mini Makers</h3>
+                <p class="age">Age: 6–10 Years</p>
+                <p class="tagline">Creativity • Logic • Fun Learning</p>
+                <ul>
+                    <li>• Project-Based Innovation Challenge</li>
+                    <li>• Plug & Play Robotics (Wired)</li>
+                    <li>• Robo Race</li>
+                    <li>• Robo Soccer</li>
+                    <li>• Robo Sumo</li>
+                </ul>
+                <div class="limits">Max Weight: 1.5 kg | Max Size: 25×25×25 cm</div>
+            </div>
+
+            <div class="card-12" style="--category-color: #FF9800;">
+                <h3>🟠 Junior Innovators</h3>
+                <p class="age">Age: 10–14 Years</p>
+                <p class="tagline">Engineering • Automation • Strategy</p>
+                <ul>
+                    <li>• Robo Race</li>
+                    <li>• Robo Soccer (1 Robot / Team)</li>
+                    <li>• Line Follower</li>
+                    <li>• Manual Task Challenge</li>
+                    <li>• Robo Sumo</li>
+                </ul>
+                <div class="limits">Max Weight: 1.5 kg | Max Size: 25×25×25 cm</div>
+            </div>
+
+            <div class="card-12" style="--category-color: #FF9800;">
+                <h3>🟠 Young Engineers</h3>
+                <p class="age">Age: 14–18 Years</p>
+                <p class="tagline">Engineering • Automation • Strategy</p>
+                <ul>
+                    <li>• Robo Soccer (2 Robots/Team, Wireless)</li>
+                    <li>• Manual Task Challenge</li>
+                    <li>• RoboWar (1.5 kg only)</li>
+                    <li>• Drone Soccer (2–3 drones)</li>
+                    <li>• RC Racing – Electric 1:12</li>
+                </ul>
+                <div class="limits">Soccer: 3 kg, 30×30×30 cm | Line: 1.5 kg</div>
+            </div>
+
+            <div class="card-12" style="--category-color: #FF4C4C;">
+                <h3>🔴 Robo Minds</h3>
+                <p class="age">Age: 18+ Years</p>
+                <p class="tagline">Professional Robotics • Advanced Sports</p>
+                <ul>
+                    <li>• Robo Hockey (2 Robots/Team)</li>
+                    <li>• Manual + Line Follower Hybrid</li>
+                    <li>• RoboWar (1.5 | 8 | 15 | 30 | 60 kg)</li>
+                    <li>• FPV Drone Racing</li>
+                    <li>• RC Racing – Nitro & Electric</li>
+                </ul>
+                <div class="limits">Hockey: 7 kg, 45×45×45 cm | RoboWar: Multiple classes</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Design 13: Shadow Box -->
+    <div class="design-section">
+        <h2 class="design-title">Design 13: Shadow Box Effect</h2>
+        <div class="grid-13">
+            <div class="card-13" style="--category-color: #4CAF50;">
+                <h3>🟢 Mini Makers</h3>
+                <p class="age">Age: 6–10 Years</p>
+                <p class="tagline">Creativity • Logic • Fun Learning</p>
+                <ul>
+                    <li>• Project-Based Innovation Challenge</li>
+                    <li>• Plug & Play Robotics (Wired)</li>
+                    <li>• Robo Race</li>
+                    <li>• Robo Soccer</li>
+                    <li>• Robo Sumo</li>
+                </ul>
+                <div class="limits">Max Weight: 1.5 kg | Max Size: 25×25×25 cm</div>
+            </div>
+
+            <div class="card-13" style="--category-color: #FF9800;">
+                <h3>🟠 Junior Innovators</h3>
+                <p class="age">Age: 10–14 Years</p>
+                <p class="tagline">Engineering • Automation • Strategy</p>
+                <ul>
+                    <li>• Robo Race</li>
+                    <li>• Robo Soccer (1 Robot / Team)</li>
+                    <li>• Line Follower</li>
+                    <li>• Manual Task Challenge</li>
+                    <li>• Robo Sumo</li>
+                </ul>
+                <div class="limits">Max Weight: 1.5 kg | Max Size: 25×25×25 cm</div>
+            </div>
+
+            <div class="card-13" style="--category-color: #FF9800;">
+                <h3>🟠 Young Engineers</h3>
+                <p class="age">Age: 14–18 Years</p>
+                <p class="tagline">Engineering • Automation • Strategy</p>
+                <ul>
+                    <li>• Robo Soccer (2 Robots/Team, Wireless)</li>
+                    <li>• Manual Task Challenge</li>
+                    <li>• RoboWar (1.5 kg only)</li>
+                    <li>• Drone Soccer (2–3 drones)</li>
+                    <li>• RC Racing – Electric 1:12</li>
+                </ul>
+                <div class="limits">Soccer: 3 kg, 30×30×30 cm | Line: 1.5 kg</div>
+            </div>
+
+            <div class="card-13" style="--category-color: #FF4C4C;">
+                <h3>🔴 Robo Minds</h3>
+                <p class="age">Age: 18+ Years</p>
+                <p class="tagline">Professional Robotics • Advanced Sports</p>
+                <ul>
+                    <li>• Robo Hockey (2 Robots/Team)</li>
+                    <li>• Manual + Line Follower Hybrid</li>
+                    <li>• RoboWar (1.5 | 8 | 15 | 30 | 60 kg)</li>
+                    <li>• FPV Drone Racing</li>
+                    <li>• RC Racing – Nitro & Electric</li>
+                </ul>
+                <div class="limits">Hockey: 7 kg, 45×45×45 cm | RoboWar: Multiple classes</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Design 14: Gradient Background -->
+    <div class="design-section">
+        <h2 class="design-title">Design 14: Gradient Background</h2>
+        <div class="grid-14">
+            <div class="card-14" style="--category-color: #4CAF50;">
+                <h3>🟢 Mini Makers</h3>
+                <p class="age">Age: 6–10 Years</p>
+                <p class="tagline">Creativity • Logic • Fun Learning</p>
+                <ul>
+                    <li>• Project-Based Innovation Challenge</li>
+                    <li>• Plug & Play Robotics (Wired)</li>
+                    <li>• Robo Race</li>
+                    <li>• Robo Soccer</li>
+                    <li>• Robo Sumo</li>
+                </ul>
+                <div class="limits">Max Weight: 1.5 kg | Max Size: 25×25×25 cm</div>
+            </div>
+
+            <div class="card-14" style="--category-color: #FF9800;">
+                <h3>🟠 Junior Innovators</h3>
+                <p class="age">Age: 10–14 Years</p>
+                <p class="tagline">Engineering • Automation • Strategy</p>
+                <ul>
+                    <li>• Robo Race</li>
+                    <li>• Robo Soccer (1 Robot / Team)</li>
+                    <li>• Line Follower</li>
+                    <li>• Manual Task Challenge</li>
+                    <li>• Robo Sumo</li>
+                </ul>
+                <div class="limits">Max Weight: 1.5 kg | Max Size: 25×25×25 cm</div>
+            </div>
+
+            <div class="card-14" style="--category-color: #FF9800;">
+                <h3>🟠 Young Engineers</h3>
+                <p class="age">Age: 14–18 Years</p>
+                <p class="tagline">Engineering • Automation • Strategy</p>
+                <ul>
+                    <li>• Robo Soccer (2 Robots/Team, Wireless)</li>
+                    <li>• Manual Task Challenge</li>
+                    <li>• RoboWar (1.5 kg only)</li>
+                    <li>• Drone Soccer (2–3 drones)</li>
+                    <li>• RC Racing – Electric 1:12</li>
+                </ul>
+                <div class="limits">Soccer: 3 kg, 30×30×30 cm | Line: 1.5 kg</div>
+            </div>
+
+            <div class="card-14" style="--category-color: #FF4C4C;">
+                <h3>🔴 Robo Minds</h3>
+                <p class="age">Age: 18+ Years</p>
+                <p class="tagline">Professional Robotics • Advanced Sports</p>
+                <ul>
+                    <li>• Robo Hockey (2 Robots/Team)</li>
+                    <li>• Manual + Line Follower Hybrid</li>
+                    <li>• RoboWar (1.5 | 8 | 15 | 30 | 60 kg)</li>
+                    <li>• FPV Drone Racing</li>
+                    <li>• RC Racing – Nitro & Electric</li>
+                </ul>
+                <div class="limits">Hockey: 7 kg, 45×45×45 cm | RoboWar: Multiple classes</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Design 15: Rounded Modern -->
+    <div class="design-section">
+        <h2 class="design-title">Design 15: Rounded Modern Style</h2>
+        <div class="grid-15">
+            <div class="card-15" style="--category-color: #4CAF50;">
+                <h3>🟢 Mini Makers</h3>
+                <p class="age">Age: 6–10 Years</p>
+                <p class="tagline">Creativity • Logic • Fun Learning</p>
+                <ul>
+                    <li>• Project-Based Innovation Challenge</li>
+                    <li>• Plug & Play Robotics (Wired)</li>
+                    <li>• Robo Race</li>
+                    <li>• Robo Soccer</li>
+                    <li>• Robo Sumo</li>
+                </ul>
+                <div class="limits">Max Weight: 1.5 kg | Max Size: 25×25×25 cm</div>
+            </div>
+
+            <div class="card-15" style="--category-color: #FF9800;">
+                <h3>🟠 Junior Innovators</h3>
+                <p class="age">Age: 10–14 Years</p>
+                <p class="tagline">Engineering • Automation • Strategy</p>
+                <ul>
+                    <li>• Robo Race</li>
+                    <li>• Robo Soccer (1 Robot / Team)</li>
+                    <li>• Line Follower</li>
+                    <li>• Manual Task Challenge</li>
+                    <li>• Robo Sumo</li>
+                </ul>
+                <div class="limits">Max Weight: 1.5 kg | Max Size: 25×25×25 cm</div>
+            </div>
+
+            <div class="card-15" style="--category-color: #FF9800;">
+                <h3>🟠 Young Engineers</h3>
+                <p class="age">Age: 14–18 Years</p>
+                <p class="tagline">Engineering • Automation • Strategy</p>
+                <ul>
+                    <li>• Robo Soccer (2 Robots/Team, Wireless)</li>
+                    <li>• Manual Task Challenge</li>
+                    <li>• RoboWar (1.5 kg only)</li>
+                    <li>• Drone Soccer (2–3 drones)</li>
+                    <li>• RC Racing – Electric 1:12</li>
+                </ul>
+                <div class="limits">Soccer: 3 kg, 30×30×30 cm | Line: 1.5 kg</div>
+            </div>
+
+            <div class="card-15" style="--category-color: #FF4C4C;">
+                <h3>🔴 Robo Minds</h3>
+                <p class="age">Age: 18+ Years</p>
+                <p class="tagline">Professional Robotics • Advanced Sports</p>
+                <ul>
+                    <li>• Robo Hockey (2 Robots/Team)</li>
+                    <li>• Manual + Line Follower Hybrid</li>
+                    <li>• RoboWar (1.5 | 8 | 15 | 30 | 60 kg)</li>
+                    <li>• FPV Drone Racing</li>
+                    <li>• RC Racing – Nitro & Electric</li>
+                </ul>
+                <div class="limits">Hockey: 7 kg, 45×45×45 cm | RoboWar: Multiple classes</div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html></p>
+                <ul>
+                    <li>Robo Hockey (2 Robots/Team)</li>
+                    <li>Manual + Line Follower Hybrid</li>
+                    <li>RoboWar (1.5 | 8 | 15 | 30 | 60 kg)</li>
+                    <li>FPV Drone Racing</li>
+                    <li>RC Racing – Nitro & Electric</li>
+                </ul>
+                <div class="limits">
+                    <strong>Robot Limits</strong><br>
+                    Hockey: 7 kg, 45×45×45 cm | RoboWar: Multiple classes
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Design 2: Clean Bordered Cards -->
+    <div class="design-section">
+        <h2 class="design-title">Design 2: Clean Bordered Cards</h2>
+        <div class="grid-2">
+            <div class="card-2" style="--category-color: #4CAF50;">
+                <div class="header">
+                    <div class="icon">🟢</div>
+                    <h3>Mini Makers</h3>
+                </div>
+                <p class="age">Age: 6–10 Years</p>
+                <p class="tagline">Creativity • Logic • Fun Learning</p>
+                <ul>
+                    <li>Project-Based Innovation Challenge</li>
+                    <li>Plug & Play Robotics (Wired)</li>
+                    <li>Robo Race</li>
+                    <li>Robo Soccer</li>
+                    <li>Robo Sumo</li>
+                </ul>
+                <div class="limits">
+                    <h4>Robot Limits</h4>
+                    <p>Max Weight: 1.5 kg<br>Max Size: 25×25×25 cm</p>
+                </div>
+            </div>
+
+            <div class="card-2" style="--category-color: #FF9800;">
+                <div class="header">
+                    <div class="icon">🟠</div>
+                    <h3>Junior Innovators</h3>
+                </div>
+                <p class="age">Age: 10–14 Years</p>
+                <p class="tagline">Engineering • Automation • Strategy</p>
+                <ul>
+                    <li>Robo Race</li>
+                    <li>Robo Soccer (1 Robot / Team)</li>
+                    <li>Line Follower</li>
+                    <li>Manual Task Challenge</li>
+                    <li>Robo Sumo</li>
+                </ul>
+                <div class="limits">
+                    <h4>Robot Limits</h4>
+                    <p>Max Weight: 1.5 kg<br>Max Size: 25×25×25 cm</p>
+                </div>
+            </div>
+
+            <div class="card-2" style="--category-color: #FF9800;">
+                <div class="header">
+                    <div class="icon">🟠</div>
+                    <h3>Young Engineers</h3>
+                </div>
+                <p class="age">Age: 14–18 Years</p>
+                <p class="tagline">Engineering • Automation • Strategy</p>
+                <ul>
+                    <li>Robo Soccer (2 Robots/Team, Wireless)</li>
+                    <li>Manual Task Challenge</li>
+                    <li>RoboWar (1.5 kg only)</li>
+                    <li>Drone Soccer (2–3 drones)</li>
+                    <li>RC Racing – Electric 1:12</li>
+                </ul>
+                <div class="limits">
+                    <h4>Robot Limits</h4>
+                    <p>Soccer: 3 kg, 30×30×30 cm<br>Line Follower: 1.5 kg</p>
+                </div>
+            </div>
+
+            <div class="card-2" style="--category-color: #FF4C4C;">
+                <div class="header">
+                    <div class="icon">🔴</div>
+                    <h3>Robo Minds</h3>
+                </div>
+                <p class="age">Age: 18+ Years</p>
+                <p class="tagline">Professional Robotics • Advanced Sports</p>
+                <ul>
+                    <li>Robo Hockey (2 Robots/Team)</li>
+                    <li>Manual + Line Follower Hybrid</li>
+                    <li>RoboWar (1.5 | 8 | 15 | 30 | 60 kg)</li>
+                    <li>FPV Drone Racing</li>
+                    <li>RC Racing – Nitro & Electric</li>
+                </ul>
+                <div class="limits">
+                    <h4>Robot Limits</h4>
+                    <p>Hockey: 7 kg, 45×45×45 cm<br>RoboWar: Multiple weight classes</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Design 3: Top Color Bar -->
+    <div class="design-section">
+        <h2 class="design-title">Design 3: Card with Top Color Bar</h2>
+        <div class="grid-3">
+            <div class="card-3" style="--category-color: #4CAF50;">
+                <div class="color-bar"></div>
+                <div class="content">
+                    <h3>Mini Makers 🟢</h3>
+                    <p class="age">Age: 6–10 Years</p>
+                    <p class="tagline">Creativity • Logic • Fun Learning</p>
+                    <ul>
+                        <li>Project-Based Innovation Challenge</li>
+                        <li>Plug & Play Robotics (Wired)</li>
+                        <li>Robo Race</li>
+                        <li>Robo Soccer</li>
+                        <li>Robo Sumo</li>
+                    </ul>
+                    <div class="limits">
+                        <h4>Robot Limits</h4>
+                        <p>Max Weight: 1.5 kg<br>Max Size: 25×25×25 cm</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-3" style="--category-color: #FF9800;">
+                <div class="color-bar"></div>
+                <div class="content">
+                    <h3>Junior Innovators 🟠</h3>
+                    <p class="age">Age: 10–14 Years</p>
+                    <p class="tagline">Engineering • Automation • Strategy</p>
+                    <ul>
+                        <li>Robo Race</li>
+                        <li>Robo Soccer (1 Robot / Team)</li>
+                        <li>Line Follower</li>
+                        <li>Manual Task Challenge</li>
+                        <li>Robo Sumo</li>
+                    </ul>
+                    <div class="limits">
+                        <h4>Robot Limits</h4>
+                        <p>Max Weight: 1.5 kg<br>Max Size: 25×25×25 cm</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-3" style="--category-color: #FF9800;">
+                <div class="color-bar"></div>
+                <div class="content">
+                    <h3>Young Engineers 🟠</h3>
+                    <p class="age">Age: 14–18 Years</p>
+                    <p class="tagline">Engineering • Automation • Strategy</p>
+                    <ul>
+                        <li>Robo Soccer (2 Robots/Team, Wireless)</li>
+                        <li>Manual Task Challenge</li>
+                        <li>RoboWar (1.5 kg only)</li>
+                        <li>Drone Soccer (2–3 drones)</li>
+                        <li>RC Racing – Electric 1:12</li>
+                    </ul>
+                    <div class="limits">
+                        <h4>Robot Limits</h4>
+                        <p>Soccer: 3 kg, 30×30×30 cm<br>Line Follower: 1.5 kg</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-3" style="--category-color: #FF4C4C;">
+                <div class="color-bar"></div>
+                <div class="content">
+                    <h3>Robo Minds 🔴</h3>
+                    <p class="age">Age: 18+ Years</p>
+                    <p class="tagline">Professional Robotics • Advanced Sports</p>
+                    <ul>
+                        <li>Robo Hockey (2 Robots/Team)</li>
+                        <li>Manual + Line Follower Hybrid</li>
+                        <li>RoboWar (1.5 | 8 | 15 | 30 | 60 kg)</li>
+                        <li>FPV Drone Racing</li>
+                        <li>RC Racing – Nitro & Electric</li>
+                    </ul>
+                    <div class="limits">
+                        <h4>Robot Limits</h4>
+                        <p>Hockey: 7 kg, 45×45×45 cm<br>RoboWar: Multiple weight classes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Design 4: Shadow Card with Icon Badge -->
+    <div class="design-section">
+        <h2 class="design-title">Design 4: Shadow Card with Icon Badge</h2>
+        <div class="grid-4">
+            <div class="card-4" style="--category-color: #4CAF50;">
+                <div class="icon-badge">🟢</div>
+                <h3>Mini Makers</h3>
+                <p class="age">Age: 6–10 Years</p>
+                <p class="tagline">Creativity • Logic • Fun Learning</p>
+                <ul>
+                    <li>Project-Based Innovation Challenge</li>
+                    <li>Plug & Play Robotics (Wired)</li>
+                    <li>Robo Race</li>
+                    <li>Robo Soccer</li>
+                    <li>Robo Sumo</li>
+                </ul>
+                <div class="limits">
+                    <h4>Robot Limits</h4>
+                    <p>Max Weight: 1.5 kg | Max Size: 25×25×25 cm</p>
+                </div>
+            </div>
+
+            <div class="card-4" style="--category-color: #FF9800;">
+                <div class="icon-badge">🟠</div>
+                <h3>Junior Innovators</h3>
+                <p class="age">Age: 10–14 Years</p>
+                <p class="tagline">Engineering • Automation • Strategy</p>
+                <ul>
+                    <li>Robo Race</li>
+                    <li>Robo Soccer (1 Robot / Team)</li>
+                    <li>Line Follower</li>
+                    <li>Manual Task Challenge</li>
+                    <li>Robo Sumo</li>
+                </ul>
+                <div class="limits">
+                    <h4>Robot Limits</h4>
+                    <p>Max Weight: 1.5 kg | Max Size: 25×25×25 cm</p>
+                </div>
+            </div>
+
+            <div class="card-4" style="--category-color: #FF9800;">
+                <div class="icon-badge">🟠</div>
+                <h3>Young Engineers</h3>
+                <p class="age">Age: 14–18 Years</p>
+                <p class="tagline">Engineering • Automation • Strategy</p>
+                <ul>
+                    <li>Robo Soccer (2 Robots/Team, Wireless)</li>
+                    <li>Manual Task Challenge</li>
+                    <li>RoboWar (1.5 kg only)</li>
+                    <li>Drone Soccer (2–3 drones)</li>
+                    <li>RC Racing – Electric 1:12</li>
+                </ul>
+                <div class="limits">
+                    <h4>Robot Limits</h4>
+                    <p>Soccer: 3 kg, 30×30×30 cm | Line: 1.5 kg</p>
+                </div>
+            </div>
+
+            <div class="card-4" style="--category-color: #FF4C4C;">
+                <div class="icon-badge">🔴</div>
+                <h3>Robo Minds</h3>
+                <p class="age">Age: 18+ Years</p>
+                <p class="tagline">Professional Robotics • Advanced Sports</p>
+                <ul>
+                    <li>Robo Hockey (2 Robots/Team)</li>
+                    <li>Manual + Line Follower Hybrid</li>
+                    <li>RoboWar (1.5 | 8 | 15 | 30 | 60 kg)</li>
+                    <li>FPV Drone Racing</li>
+                    <li>RC Racing – Nitro & Electric</li>
+                </ul>
+                <div class="limits">
+                    <h4>Robot Limits</h4>
+                    <p>Hockey: 7 kg, 45×45×45 cm | RoboWar: Multiple classes</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Design 5: Glassmorphism Style -->
+    <div class="design-section">
+        <h2 class="design-title">Design 5: Glassmorphism Style</h2>
+        <div class="grid-5">
+            <div class="card-5" style="--category-color: #4CAF50;">
+                <div class="header">
+                    <div class="icon">🟢</div>
+                    <div class="title-group">
+                        <h3>Mini Makers</h3>
+                        <p class="age">Age: 6–10 Years</p>
+                    </div>
+                </div>
+                <p class="tagline">Creativity • Logic • Fun Learning</p>
+                <ul>
+                    <li>Project-Based Innovation Challenge</li>
+                    <li>Plug & Play Robotics (Wired)</li>
+                    <li>Robo Race</li>
+                    <li>Robo Soccer</li>
+                    <li>Robo Sumo</li>
+                </ul>
+                <div class="limits">
+                    <h4>Robot Limits</h4>
+                    <p>Max Weight: 1.5 kg<br>Max Size: 25×25×25 cm</p>
+                </div>
+            </div>
+
+            <div class="card-5" style="--category-color: #FF9800;">
+                <div class="header">
+                    <div class="icon">🟠</div>
+                    <div class="title-group">
+                        <h3>Junior Innovators</h3>
+                        <p class="age">Age: 10–14 Years</p>
+                    </div>
+                </div>
+                <p class="tagline">Engineering • Automation • Strategy</p>
+                <ul>
+                    <li>Robo Race</li>
+                    <li>Robo Soccer (1 Robot / Team)</li>
+                    <li>Line Follower</li>
+                    <li>Manual Task Challenge</li>
+                    <li>Robo Sumo</li>
+                </ul>
+                <div class="limits">
+                    <h4>Robot Limits</h4>
+                    <p>Max Weight: 1.5 kg<br>Max Size: 25×25×25 cm</p>
+                </div>
+            </div>
+
+            <div class="card-5" style="--category-color: #FF9800;">
+                <div class="header">
+                    <div class="icon">🟠</div>
+                    <div class="title-group">
+                        <h3>Young Engineers</h3>
+                        <p class="age">Age: 14–18 Years</p>
+                    </div>
+                </div>
+                <p class="tagline">Engineering • Automation • Strategy</p>
+                <ul>
+                    <li>Robo Soccer (2 Robots/Team, Wireless)</li>
+                    <li>Manual Task Challenge</li>
+                    <li>RoboWar (1.5 kg only)</li>
+                    <li>Drone Soccer (2–3 drones)</li>
+                    <li>RC Racing – Electric 1:12</li>
+                </ul>
+                <div class="limits">
+                    <h4>Robot Limits</h4>
+                    <p>Soccer: 3 kg, 30×30×30 cm<br>Line Follower: 1.5 kg</p>
+                </div>
+            </div>
+
+            <div class="card-5" style="--category-color: #FF4C4C;">
+                <div class="header">
+                    <div class="icon">🔴</div>
+                    <div class="title-group">
+                        <h3>Robo Minds</h3>
+                        <p class="age">Age: 18+ Years</p>
+                    </div>
+                </div>
+                <p class="tagline">Professional Robotics • Advanced Sports</p>
+                <ul>
+                    <li>Robo Hockey (2 Robots/Team)</li>
+                    <li>Manual + Line Follower Hybrid</li>
+                    <li>RoboWar (1.5 | 8 | 15 | 30 | 60 kg)</li>
+                    <li>FPV Drone Racing</li>
+                    <li>RC Racing – Nitro & Electric</li>
+                </ul>
+                <div class="limits">
+                    <h4>Robot Limits</h4>
+                    <p>Hockey: 7 kg, 45×45×45 cm<br>RoboWar: Multiple weight classes</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Design 6: Minimal with Side Accent -->
+    <div class="design-section">
+        <h2 class="design-title">Design 6: Minimal with Side Accent</h2>
+        <div class="grid-6">
+            <div class="card-6" style="--category-color: #4CAF50;">
+                <h3>Mini Makers 🟢</h3>
+                <p class="age">Age: 6–10 Years</p>
+                <p class="tagline">Creativity • Logic • Fun Learning</p>
+                <ul>
+                    <li>• Project-Based Innovation Challenge</li>
+                    <li>• Plug & Play Robotics (Wired)</li>
+                    <li>• Robo Race</li>
+                    <li>• Robo Soccer</li>
+                    <li>• Robo Sumo</li>
+                </ul>
+                <div class="limits">
+                    <h4>Robot Limits</h4>
+                    <p>Max Weight: 1.5 kg<br>Max Size: 25×25×25 cm</p>
+                </div>
+            </div>
+
+            <div class="card-6" style="--category-color: #FF9800;">
+                <h3>Junior Innovators 🟠</h3>
+                <p class="age">Age: 10–14 Years</p>
+                <p class="tagline">Engineering • Automation • Strategy</p>
+                <ul>
+                    <li>• Robo Race</li>
+                    <li>• Robo Soccer (1 Robot / Team)</li>
+                    <li>• Line Follower</li>
+                    <li>• Manual Task Challenge</li>
+                    <li>• Robo Sumo</li>
+                </ul>
+                <div class="limits">
+                    <h4>Robot Limits</h4>
+                    <p>Max Weight: 1.5 kg<br>Max Size: 25×25×25 cm</p>
+                </div>
+            </div>
+
+            <div class="card-6" style="--category-color: #FF9800;">
+                <h3>Young Engineers 🟠</h3>
+                <p class="age">Age: 14–18 Years</p>
+                <p class="tagline">Engineering • Automation • Strategy</p>
+                <ul>
+                    <li>• Robo Soccer (2 Robots/Team, Wireless)</li>
+                    <li>• Manual Task Challenge</li>
+                    <li>• RoboWar (1.5 kg only)</li>
+                    <li>• Drone Soccer (2–3 drones)</li>
+                    <li>• RC Racing – Electric 1:12</li>
+                </ul>
+                <div class="limits">
+                    <h4>Robot Limits</h4>
+                    <p>Soccer: 3 kg, 30×30×30 cm<br>Line Follower: 1.5 kg</p>
+                </div>
+            </div>
+
+            <div class="card-6" style="--category-color: #FF4C4C;">
+                <h3>Robo Minds 🔴</h3>
+                <p class="age">Age: 18+ Years</p>
+                <p class="tagline">Professional Robotics • Advanced Sports</p>
+                <ul>
+                    <li>• Robo Hockey (2 Robots/Team)</li>
+                    <li>• Manual + Line Follower Hybrid</li>
+                    <li>• RoboWar (1.5 | 8 | 15 | 30 | 60 kg)</li>
+                    <li>• FPV Drone Racing</li>
+                    <li>• RC Racing – Nitro & Electric</li>
+                </ul>
+                <div class="limits">
+                    <h4>Robot Limits</h4>
+                    <p>Hockey: 7 kg, 45×45×45 cm<br>RoboWar: Multiple weight classes</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Design 7: Dark Mode Style -->
+    <div class="design-section" style="background: #0f0f1e;">
+        <h2 class="design-title" style="color: white;">Design 7: Dark Mode Style</h2>
+        <div class="grid-7">
+            <div class="card-7" style="--category-color: #4CAF50;">
+                <div class="icon">🟢</div>
+                <h3>Mini Makers</h3>
+                <p class="age">Age: 6–10 Years</p>
+                <p class="tagline">Creativity • Logic • Fun Learning</p>
+                <ul>
+                    <li>Project-Based Innovation Challenge</li>
+                    <li>Plug & Play Robotics (Wired)</li>
+                    <li>Robo Race</li>
+                    <li>Robo Soccer</li>
+                    <li>Robo Sumo</li>
+                </ul>
+                <div class="limits">
+                    <h4>Robot Limits</h4>
+                    <p>Max Weight: 1.5 kg | Max Size: 25×25×25 cm</p>
+                </div>
+            </div>
+
+            <div class="card-7" style="--category-color: #FF9800;">
+                <div class="icon">🟠</div>
+                <h3>Junior Innovators</h3>
+                <p class="age">Age: 10–14 Years</p>
+                <p class="tagline">Engineering • Automation • Strategy</p>
+                <ul>
+                    <li>Robo Race</li>
+                    <li>Robo Soccer (1 Robot / Team)</li>
+                    <li>Line Follower</li>
+                    <li>Manual Task Challenge</li>
+                    <li>Robo Sumo</li>
+                </ul>
+                <div class="limits">
+                    <h4>Robot Limits</h4>
+                    <p>Max Weight: 1.5 kg | Max Size: 25×25×25 cm</p>
+                </div>
+            </div>
+
+            <div class="card-7" style="--category-color: #FF9800;">
+                <div class="icon">🟠</div>
+                <h3>Young Engineers</h3>
+                <p class="age">Age: 14–18 Years</p>
+                <p class="tagline">Engineering • Automation • Strategy</p>
+                <ul>
+                    <li>Robo Soccer (2 Robots/Team, Wireless)</li>
+                    <li>Manual Task Challenge</li>
+                    <li>RoboWar (1.5 kg only)</li>
+                    <li>Drone Soccer (2–3 drones)</li>
+                    <li>RC Racing – Electric 1:12</li>
+                </ul>
+                <div class="limits">
+                    <h4>Robot Limits</h4>
+                    <p>Soccer: 3 kg, 30×30×30 cm | Line: 1.5 kg</p>
+                </div>
+            </div>
+
+            <div class="card-7" style="--category-color: #FF4C4C;">
+                <div class="icon">🔴</div>
+                <h3>Robo Minds</h3>
+                <p class="age">Age: 18+ Years</p>
+                <p class="tagline">Professional Robotics • Advanced Sports</p>
+                <ul>
+                    <li>Robo Hockey (2 Robots/Team)</li>
+                    <li>Manual + Line Follower Hybrid</li>
+                    <li>RoboWar (1.5 | 8 | 15 | 30 | 60 kg)</li>
+                    <li>FPV Drone Racing</li>
+                    <li>RC Racing – Nitro & Electric</li>
+                </ul>
+                <div class="limits">
+                    <h4>Robot Limits</h4>
+                    <p>Hockey: 7 kg, 45×45×45 cm | RoboWar: Multiple classes</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Design 8: Outlined with Hover Fill -->
+    <div class="design-section">
+        <h2 class="design-title">Design 8: Outlined with Hover Fill</h2>
+        <div class="grid-8">
+            <div class="card-8" style="--category-color: #4CAF50;">
+                <h3>Mini Makers 🟢</h3>
+                <p class="age">Age: 6–10 Years</p>
+                <p class="tagline">Creativity • Logic • Fun Learning</p>
+                <ul>
+                    <li>• Project-Based Innovation Challenge</li>
+                    <li>• Plug & Play Robotics (Wired)</li>
+                    <li>• Robo Race</li>
+                    <li>• Robo Soccer</li>
+                    <li>• Robo Sumo</li>
+                </ul>
+                <div class="limits">
+                    <h4>Robot Limits</h4>
+                    <p>Max Weight: 1.5 kg<br>Max Size: 25×25×25 cm</p>
+                </div>
+            </div>
+
+            <div class="card-8" style="--category-color: #FF9800;">
+                <h3>Junior Innovators 🟠</h3>
+                <p class="age">Age: 10–14 Years</p>
+                <p class="tagline">Engineering • Automation • Strategy</p>
+                <ul>
+                    <li>• Robo Race</li>
+                    <li>• Robo Soccer (1 Robot / Team)</li>
+                    <li>• Line Follower</li>
+                    <li>• Manual Task Challenge</li>
+                    <li>• Robo Sumo</li>
+                </ul>
+                <div class="limits">
+                    <h4>Robot Limits</h4>
+                    <p>Max Weight: 1.5 kg<br>Max Size: 25×25×25 cm</p>
+                </div>
+            </div>
+
+            <div class="card-8" style="--category-color: #FF9800;">
+                <h3>Young Engineers 🟠</h3>
+                <p class="age">Age: 14–18 Years</p>
+                <p class="tagline">Engineering • Automation • Strategy</p>
+                <ul>
+                    <li>• Robo Soccer (2 Robots/Team, Wireless)</li>
+                    <li>• Manual Task Challenge</li>
+                    <li>• RoboWar (1.5 kg only)</li>
+                    <li>• Drone Soccer (2–3 drones)</li>
+                    <li>• RC Racing – Electric 1:12</li>
+                </ul>
+                <div class="limits">
+                    <h4>Robot Limits</h4>
+                    <p>Soccer: 3 kg, 30×30×30 cm<br>Line: 1.5 kg</p>
+                </div>
+            </div>
+
+            <div class="card-8" style="--category-color: #FF4C4C;">
+                <h3>Robo Minds 🔴</h3>
+                <p class="age">Age: 18+ Years</p>
+                <p class="tagline">Professional Robotics • Advanced Sports Weight: 1.5 kg | Max Size: 25×25×25 cm
+                </div>
+            </div>
+
+            <div class="card-1" style="--category-color: #FF9800; --category-dark: #E65100;">
+                <h3>🟠 Junior Innovators</h3>
+                <p class="age">Age: 10–14 Years</p>
+                <p class="tagline">Engineering • Automation • Strategy</p>
+                <ul>
+                    <li>Robo Race</li>
+                    <li>Robo Soccer (1 Robot / Team)</li>
+                    <li>Line Follower</li>
+                    <li>Manual Task Challenge</li>
+                    <li>Robo Sumo</li>
+                </ul>
+                <div class="limits">
+                    <strong>Robot Limits</strong><br>
+                    Max

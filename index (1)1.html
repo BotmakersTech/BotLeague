@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BotLeague - India's Unified Robotics Competition League</title>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-red: #FF4C4C;
+            --dark-bg: #0a0a0a;
+            --dark-secondary: #1a1a1a;
+            --dark-tertiary: #0f0f0f;
+            --text-primary: #ffffff;
+            --text-secondary: #cccccc;
+            --text-tertiary: #999999;
+            --border-color: rgba(255, 76, 76, 0.2);
+            --glow-red: rgba(255, 76, 76, 0.5);
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-red);
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff3333;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1.2rem 5%;
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 0.8rem 5%;
+            box-shadow: 0 10px 40px rgba(255, 76, 76, 0.1);
+        }
+
+        nav .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary-red);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-red);
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .mobile-menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary-red);
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        /* Hero Section with Video Background */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero-video-bg {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .hero-video-bg video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to right,
+                var(--dark-bg) 0%,
+                var(--dark-bg) 35%,
+                rgba(10, 10, 10, 0.85) 45%,
+                rgba(10, 10, 10, 0.6) 55%,
+                rgba(10, 10, 10, 0.3) 65%,
+                rgba(10, 10, 10, 0.1) 75%,
+                transparent 85%
+            ),
+            linear-gradient(
+                to bottom,
+                rgba(10, 10, 10, 0.6) 0%,
+                rgba(10, 10, 10, 0.3) 30%,
+                rgba(10, 10, 10, 0.1) 50%,
+                transparent 70%
+            );
+            z-index: 1;
+        }
+
+        .grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 76, 76, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 76, 76, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.3;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-text {
+            text-align: left;
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            line-height: 1.1;
+        }
+
+        .hero h1 .brand {
+            color: var(--primary-red);
+            display: block;
+            font-size: 5.5rem;
+            line-height: 1.1;
+            text-shadow: 0 0 30px var(--glow-red);
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #FF4C4C 0%, #ff7676 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-pillars {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            margin-bottom: 3rem;
+        }
+
+        .pillar-item {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            padding: 0.8rem 1.5rem;
+        }
+
+        .pillar-icon {
+            width: 12px;
+            height: 12px;
+            background: var(--primary-red);
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--glow-red);
+        }
+
+        .hero-spacer {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* CTA Buttons */
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1.2rem 3rem;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-family: 'Exo 2', sans-serif;
+            border-radius: 4px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-red) 0%, #cc0000 100%);
+            color: var(--text-primary);
+            box-shadow: 0 10px 30px rgba(255, 76, 76, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 76, 76, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--primary-red);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-red);
+            transform: translateY(-3px);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 8rem 5%;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-header h2 {
+            font-size: 4rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--primary-red), transparent);
+        }
+
+        .section-header .highlight {
+            color: var(--primary-red);
+            background: linear-gradient(135deg, #FF4C4C 0%, #ff7676 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-header p {
+            font-size: 1.3rem;
+            color: var(--text-tertiary);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(255, 76, 76, 0.05) 0%, rgba(255, 76, 76, 0.02) 100%);
+            padding: 3rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            border-radius: 8px;
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary-red);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 76, 76, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        .feature-card h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary-red);
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* Categories Section */
+        .categories-section {
+            background: linear-gradient(135deg, var(--dark-tertiary) 0%, var(--dark-secondary) 100%);
+            position: relative;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .category-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid transparent;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            min-height: 600px;
+        }
+
+        .category-card:hover {
+            border-color: var(--category-color);
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .category-icon {
+            width: 50px;
+            height: 50px;
+            min-width: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--category-color), transparent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 900;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 3px solid var(--category-color);
+        }
+
+        .category-card h3 {
+            font-size: 1.6rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--category-color);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            line-height: 1.2;
+        }
+
+        .age-range {
+            font-size: 0.9rem;
+            color: var(--text-tertiary);
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            padding: 0.4rem 0.9rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .category-tagline {
+            font-size: 0.95rem;
+            color: var(--text-tertiary);
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            padding-left: 1rem;
+            border-left: 3px solid var(--category-color);
+            line-height: 1.4;
+        }
+
+        .events-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .events-title {
+            font-size: 0.85rem;
+            color: var(--category-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .events-list {
+            list-style: none;
+            margin-bottom: 1.5rem;
+            flex: 1;
+        }
+
+        .events-list li {
+            padding: 0.7rem 1rem;
+            color: var(--text-secondary);
+            border-left: 3px solid var(--category-color);
+            padding-left: 1.2rem;
+            margin-bottom: 0.7rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 0 4px 4px 0;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            transition: all 0.2s ease;
+        }
+
+        .events-list li:hover {
+            background: rgba(0, 0, 0, 0.35);
+            padding-left: 1.4rem;
+        }
+
+        .robot-limits {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 1.2rem;
+            border-left: 4px solid var(--category-color);
+            margin-top: auto;
+            border-radius: 0 8px 8px 0;
+            backdrop-filter: blur(5px);
+        }
+
+        .robot-limits h4 {
+            color: var(--category-color);
+            margin-bottom: 0.8rem;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .robot-limits p {
+            color: var(--text-tertiary);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-red) 0%, #cc0000 100%);
+            text-align: center;
+            padding: 8rem 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section h2 {
+            font-size: 4rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            text-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-section p {
+            font-size: 1.4rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+
+        .cta-section .cta-buttons {
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .cta-section .btn {
+            background: var(--text-primary);
+            color: var(--primary-red);
+            font-weight: 800;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-section .btn:hover {
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-bg);
+            padding: 4rem 5%;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        footer p {
+            color: var(--text-tertiary);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 76, 76, 0.1);
+            border: 2px solid var(--border-color);
+            border-radius: 50%;
+            color: var(--primary-red);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-red);
+            color: var(--text-primary);
+            transform: translateY(-5px);
+        }
+
+        /* Scroll Progress Bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-red), #ff7676);
+            z-index: 10001;
+            transition: width 0.1s ease;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-red);
+            color: var(--text-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(255, 76, 76, 0.4);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-content {
+                gap: 3rem;
+            }
+            .hero h1 { font-size: 3rem; }
+            .hero h1 .brand { font-size: 4.5rem; }
+            .section-header h2 { font-size: 3rem; }
+            .audience-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .hero-text {
+                text-align: center;
+            }
+            .hero h1 { font-size: 2.5rem; }
+            .hero h1 .brand { font-size: 3.5rem; }
+            .section-header h2 { font-size: 2.5rem; }
+            .cta-buttons { 
+                flex-direction: column; 
+                align-items: center;
+            }
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            .nav-links { 
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: rgba(10, 10, 10, 0.98);
+                flex-direction: column;
+                padding: 3rem;
+                transition: left 0.3s ease;
+            }
+            .nav-links.active {
+                left: 0;
+            }
+            .mobile-menu-toggle {
+                display: flex;
+            }
+            .hero-pillars {
+                align-items: center;
+            }
+            .section {
+                padding: 5rem 5%;
+            }
+            .features-grid,
+            .audience-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-video-bg {
+                width: 100%;
+                opacity: 0.4;
+            }
+            .hero-video-overlay {
+                background: linear-gradient(
+                    to bottom,
+                    rgba(10, 10, 10, 0.7) 0%,
+                    rgba(10, 10, 10, 0.85) 30%,
+                    rgba(10, 10, 10, 0.9) 100%
+                );
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2rem; }
+            .hero h1 .brand { font-size: 3rem; }
+            .pillar-item { font-size: 1rem; }
+            .section-header h2 { font-size: 2rem; }
+            .cta-section h2 { font-size: 2.5rem; }
+            .category-card h3 { font-size: 1.5rem; }
+            nav .container { padding: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-progress"></div>
+    <div class="back-to-top">↑</div>
+
+    <nav>
+        <div class="container">
+            <div class="logo">BotLeague</div>
+            <ul class="nav-links">
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#why">Why BotLeague</a></li>
+                <li><a href="#register">Register</a></li>
+                <li><a href="#host">Host</a></li>
+                <li><a href="#partner">Partner</a></li>
+            </ul>
+            <div class="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-video-bg">
+            <video autoplay muted loop playsinline>
+                <source src="./makers-nest-new-vid.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        <div class="hero-video-overlay"></div>
+        <div class="grid-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>
+                    <span class="brand">BotLeague</span>
+                    India's Unified Robotics Competition League
+                </h1>
+                <div class="hero-pillars">
+                    <div class="pillar-item">
+                        <div class="pillar-icon"></div>
+                        <span>One League</span>
+                    </div>
+                    <div class="pillar-item">
+                        <div class="pillar-icon"></div>
+                        <span>One Rulebook</span>
+                    </div>
+                    <div class="pillar-item">
+                        <div class="pillar-icon"></div>
+                        <span>One National Platform</span>
+                    </div>
+                </div>
+                <div class="cta-buttons">
+                    <a href="#register" class="btn btn-primary">Register Now</a>
+                    <a href="#categories" class="btn btn-secondary">View Categories</a>
+                </div>
+            </div>
+            <div class="hero-spacer"></div>
+        </div>
+    </section>
+
+    <section id="why" class="section">
+        <div class="section-header">
+            <h2>Why <span class="highlight">BotLeague?</span></h2>
+            <p>India has talent. India has passion. What it needed was one unified competition system.</p>
+        </div>
+        <div class="audience-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📋</div>
+                <h3>Unified Rulebook</h3>
+                <p>Same rules. Same fairness. Every city across India follows one standardized competition format.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>League Structure</h3>
+                <p>Clear progression from school to professional level with age-wise and skill-wise competition categories.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Digital Rankings</h3>
+                <p>Recognition that actually matters. Track your performance, climb the leaderboards, get discovered.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Safety-First Arenas</h3>
+                <p>Standardized setups, trained officials, and professional equipment ensuring safe competition.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚖️</div>
+                <h3>Fair Play & Judging</h3>
+                <p>Transparent scoring systems and professional judges ensure every team gets a fair chance.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌍</div>
+                <h3>National → Global</h3>
+                <p>Exposure beyond local events. Compete nationally, represent India globally.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="categories" class="section categories-section">
+        <div class="section-header">
+            <h2>Competition <span class="highlight">Categories</span></h2>
+            <p>Four categories designed for every age and skill level</p>
+        </div>
+        <div class="categories-grid">
+            <div class="category-card" style="--category-color: #4CAF50">
+                <div class="category-header">
+                    <div class="category-icon">🟢</div>
+                    <h3>Mini Makers</h3>
+                </div>
+                <p class="age-range">Age: 6–10 Years</p>
+                <p class="category-tagline">Creativity • Logic • Fun Learning</p>
+                <ul class="events-list">
+                    <li>Project-Based Innovation Challenge</li>
+                    <li>Plug & Play Robotics (Wired)</li>
+                    <li>Robo Race</li>
+                    <li>Robo Soccer</li>
+                    <li>Robo Sumo</li>
+              
+                </ul>
+                <div class="robot-limits">
+                    <h4>Robot Limits</h4>
+                    <p>Max Weight: 1.5 kg<br>Max Size: 25 × 25 × 25 cm</p>
+                </div>
+            </div>
+
+             <div class="category-card" style="--category-color: #FF9800">
+                <div class="category-header">
+                    <div class="category-icon">🟠</div>
+                    <h3>Junior Innovators</h3>
+                </div>
+                <p class="age-range">Age: 10–14 Years</p>
+                <p class="category-tagline">Engineering • Automation • Strategy</p>
+                <ul class="events-list">
+                    <li>Robo Race</li>
+                    <li>Robo Soccer (1 Robot / Team)</li>
+                    <li>Line Follower</li>
+                    <li>Manual Task Challenge</li>
+                    <li>Robo Sumo</li>
+                   
+                </ul>
+                <div class="robot-limits">
+                    <h4>Robot Limits (vary by event)</h4>
+                    <p>Max Weight: 1.5 kg<br>Max Size: 25 × 25 × 25 cm<br></p>
+                </div>
+            </div>
+
+            <div class="category-card" style="--category-color: #FF9800">
+                <div class="category-header">
+                    <div class="category-icon">🟠</div>
+                    <h3>Young Engineers</h3>
+                </div>
+                <p class="age-range">Age: 14–18 Years</p>
+                <p class="category-tagline">Engineering • Automation • Strategy</p>
+                <ul class="events-list">
+                    <li>Robo Soccer (2 Robots/Team, Wireless)</li>
+                
+                    <li>Manual Task Challenge</li>
+                    <li>RoboWar (1.5 kg only)</li>
+                    <li>Drone Soccer (2–3 drones)</li>
+                    <li>RC Racing – Electric 1:12</li>
+                </ul>
+                <div class="robot-limits">
+                    <h4>Robot Limits (vary by event)</h4>
+                    <p>Soccer: 3 kg, 30×30×30 cm<br>Line Follower: 1.5 kg<br></p>
+                </div>
+            </div>
+
+            <div class="category-card" style="--category-color: #FF4C4C">
+                <div class="category-header">
+                    <div class="category-icon">🔴</div>
+                    <h3>Robo Minds</h3>
+                </div>
+                <p class="age-range">Age: 18+ Years</p>
+                <p class="category-tagline">Professional Robotics • Advanced Sports</p>
+                <ul class="events-list">
+                    <li>Robo Hockey (2 Robots/Team)</li>
+                    <li>Manual + Line Follower Hybrid</li>
+                    <li>RoboWar (1.5 | 8 | 15 | 30 | 60 kg)</li>
+                    <li>FPV Drone Racing</li>
+                    <li>RC Racing – Nitro & Electric</li>
+                   
+                </ul>
+                <div class="robot-limits">
+                    <h4>Robot Limits (Professional)</h4>
+                    <p>Hockey: 7 kg, 45×45×45 cm<br>RoboWar: Multiple weight classes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-header">
+            <h2>Who is <span class="highlight">BotLeague</span> For?</h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">👨‍🎓</div>
+                <h3>Students & Teams</h3>
+                <p>Compete at your level, grow your skills, and get national recognition for your robotics talent.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏫</div>
+                <h3>Schools & Colleges</h3>
+                <p>Bring standardized robotics competitions to your institution and nurture the next generation of innovators.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎪</div>
+                <h3>Event Organizers</h3>
+                <p>Host official BotLeague events with complete support, standardized rules, and professional systems.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🤝</div>
+                <h3>Sponsors & Partners</h3>
+                <p>Support India's robotics ecosystem and connect with talented young engineers nationwide.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="register" class="cta-section">
+        <h2>Ready to Enter the League?</h2>
+        <p>Compete • Host • Partner<br>Be part of India's official robotics competition movement.</p>
+        <div class="cta-buttons">
+            <a href="#" class="btn">Register Now</a>
+            <a href="#" class="btn">Host an Event</a>
+            <a href="#" class="btn">Become a Partner</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 BotLeague. India's Unified Robotics Competition League.</p>
+        <p>All rights reserved.</p>
+        <div class="social-links">
+            <a href="#" aria-label="Facebook">📘</a>
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="Twitter">🐦</a>
+            <a href="#" aria-label="LinkedIn">💼</a>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileToggle = document.querySelector('.mobile-menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileToggle.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileToggle.classList.remove('active');
+            });
+        });
+
+        // Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const scrollProgress = document.querySelector('.scroll-progress');
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (window.scrollY / scrollHeight) * 100;
+            scrollProgress.style.width = scrolled + '%';
+        });
+
+        // Back to Top Button
+        const backToTop = document.querySelector('.back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Nav scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll for all anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
